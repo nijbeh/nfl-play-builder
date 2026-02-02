@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --field-green: #2d5016;
+  --field-dark: #1e3510;
+  --line: #e8e6d9;
+  --route: #fbbf24;
+  --route-stroke: #f59e0b;
+  /* Play type route colors */
+  --route-pass: #fbbf24;
+  --route-pass-stroke: #f59e0b;
+  --route-run: #22c55e;
+  --route-run-stroke: #16a34a;
+  --route-play-action: #a855f7;
+  --route-play-action-stroke: #7c3aed;
+  --player-offense: #1e40af;
+  --player-defense: #b91c1c;
+  --player-stroke: #e8e6d9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle grain overlay for depth */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+@media print {
+  .grain::after {
+    display: none;
+  }
+  body {
+    background: white;
+  }
+  @page {
+    margin: 0.5in;
+  }
+}
